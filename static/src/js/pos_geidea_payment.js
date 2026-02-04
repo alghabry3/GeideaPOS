@@ -25,10 +25,13 @@ export class GeideaPayment extends PaymentInterface {
         }
 
         paymentLine?.set_payment_status("waiting");
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
         try {
             const response = await fetch(`http://${ip}:${port}/pay`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
+                signal: controller.signal,
                 body: JSON.stringify({
                     amount,
                     currency: this.pos.currency?.name,
@@ -50,9 +53,16 @@ export class GeideaPayment extends PaymentInterface {
             paymentLine?.set_payment_status("retry");
             this._showError(
                 this.env._t("Geidea payment failed."),
-                error?.message || this.env._t("Please try again or use another payment method.")
+                error?.name === "AbortError"
+                    ? this.env._t(
+                          "The payment request timed out. Please retry or use another payment method."
+                      )
+                    : error?.message ||
+                          this.env._t("Please try again or use another payment method.")
             );
             return false;
+        } finally {
+            clearTimeout(timeoutId);
         }
     }
 
