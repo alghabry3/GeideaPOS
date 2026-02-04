@@ -2,14 +2,16 @@
   <record id="view_pos_payment_method_form_inherit" model="ir.ui.view">
     <field name="name">pos.payment.method.geidea.form</field>
     <field name="model">pos.payment.method</field>
-    <field name="inherit_id" ref="point_of_sale.view_pos_payment_method_form"/>
+    <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
     <field name="arch" type="xml">
       <xpath expr="//group" position="after">
         <group string="Geidea Terminal">
           <field name="is_geidea_terminal"/>
-          <field name="geidea_ip"/>
-          <field name="geidea_port"/>
-          <field name="geidea_connection_type"/>
+          <group attrs="{'invisible': [('is_geidea_terminal', '=', False)]}">
+            <field name="geidea_ip"/>
+            <field name="geidea_port"/>
+            <field name="geidea_connection_type"/>
+          </group>
         </group>
       </xpath>
     </field>
