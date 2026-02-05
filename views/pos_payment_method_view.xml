@@ -4,14 +4,19 @@
     <field name="model">pos.payment.method</field>
     <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//group" position="after">
-        <group string="Geidea Terminal">
+      <xpath expr="//group" position="inside">
+        <group string="Geidea">
           <field name="is_geidea_terminal"/>
-          <group attrs="{'invisible': [('is_geidea_terminal', '=', False)]}">
-            <field name="geidea_ip"/>
-            <field name="geidea_port"/>
-            <field name="geidea_connection_type"/>
-          </group>
+          <field name="geidea_connection_type" invisible="not is_geidea_terminal"/>
+          <field name="geidea_ip" invisible="not is_geidea_terminal"/>
+          <field name="geidea_port" invisible="not is_geidea_terminal"/>
+          <button
+            name="action_test_geidea_connection"
+            type="object"
+            string="Test Geidea Connection"
+            class="btn-secondary"
+            invisible="not is_geidea_terminal"
+          />
         </group>
       </xpath>
     </field>
